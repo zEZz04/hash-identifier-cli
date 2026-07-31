@@ -1,4 +1,17 @@
-![Header](https://capsule-render.vercel.app/api?type=slant&color=auto&text=HASHID&height=150&section=header)
+<pre style="background: none; border: none; font-family: monospace; line-height: 1.2;">
+<span style="color: #00f3ff; font-weight: bold;">██╗  ██╗  █████╗  ███████╗██╗  ██╗</span><span style="color: #3b82f6; font-weight: bold;">██╗██████╗ </span>
+<span style="color: #00f3ff; font-weight: bold;">██║  ██║ ██╔══██╗ ██╔════╝██║  ██║</span><span style="color: #3b82f6; font-weight: bold;">██║██╔══██╗</span>
+<span style="color: #2563eb; font-weight: bold;">███████║ ███████║ ███████╗███████║</span><span style="color: #6366f1; font-weight: bold;">██║██║  ██║</span>
+<span style="color: #2563eb; font-weight: bold;">██╔══██║ ██╔══██║ ╚════██║██╔══██║</span><span style="color: #6366f1; font-weight: bold;">██║██║  ██║</span>
+<span style="color: #7c3aed; font-weight: bold;">██║  ██║ ██║  ██║ ███████║██║  ██║</span><span style="color: #8b5cf6; font-weight: bold;">██║██████╔╝</span>
+<span style="color: #7c3aed; font-weight: bold;">╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚══════╝╚═╝  ╚═╝</span><span style="color: #8b5cf6; font-weight: bold;">╚═╝╚═════╝ </span>
+</pre>
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Security-Pentest_Tools-red?style=for-the-badge&logo=kalilinux&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-AGPL_v3-blue?style=for-the-badge" />
+</p>
 
 ### Hash Identifier CLI Tool
 
