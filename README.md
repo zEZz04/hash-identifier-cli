@@ -13,40 +13,72 @@
   <img src="https://img.shields.io/badge/License-AGPL_v3-blue?style=for-the-badge" />
 </p>
 
-### Hash Identifier CLI Tool
+## Description
 
-A lightweight, terminal-based hash recognition tool written in Python. Identifies over 30 common algorithm formats based on string prefixes, length constraints, and character set analysis — designed as the initial step in a penetration testing or hash-cracking workflow.
-
----
-
-## Technical Focus
-The tool focuses on deterministic pattern matching and clean CLI interaction:
-
-*   **Prefix Detection**: High-confidence detection of modern and legacy password hashes (`$2b$`, `$argon2id$`, `$apr1$`, `pbkdf2_sha256$`, `{SSHA}`, etc.).
-*   **Hex Length Analysis**: Heuristic mapping for standard cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512, NTLM, BLAKE2, and SHA-3 family).
-*   **Format Recognition**: Custom regex-free layout validation for non-standard shapes like MySQL5, NetNTLMv1/v2 captures, and 13-character Unix DES crypt.
-*   **Non-Hash Filtering**: Early identification of false positives like JWT tokens (`eyJ...`) and raw Base64 blobs.
-*   **Terminal Rendering**: Clean CLI UI with rich-formatted confidence scoring (High / Medium / Low) and explanatory rationale per match.
+A fast, terminal-based hash recognition tool written in Python. Detects ~30 hash formats, PHC prefixes, salt structures, and encoding patterns directly in the command line.
 
 ---
 
-## Key Challenges
-Building and refining the detection logic involved solving several practical constraints:
+## Features
 
-*   **Ambiguity Resolution**: Differentiating between identical length outputs (e.g., 32-character hex matching MD5, NTLM, or MD4) by implementing confidence ranking.
-*   **Shell Input Mangling**: Mitigating shell variable expansion bugs caused by `$` symbols in PHC-formatted hashes.
-*   **Pure-Standard Architecture**: Achieving rapid execution without external network or filesystem dependencies, keeping the execution pipeline side-effect free.
-*   **Character Set Validation**: Writing fast, memory-efficient charset checks for hexadecimal and traditional POSIX crypt encodings.
+- **Prefix Matching:** Instant detection of modular formats like Bcrypt (`$2b$`), Argon2 (`$argon2id$`), Apache MD5 (`$apr1$`), and PHC/LDAP strings.
+- **Hex & Length Analysis:** Identifies standard cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512, BLAKE2, SHA-3) based on charset and length heuristics.
+- **Pattern Recognition:** Detects specialized types such as MySQL, NetNTLM, Unix DES, and flags non-hash strings like JWT or Base64.
 
 ---
 
-## Acknowledgments & Learning Context
-This project was developed as a hands-on learning exercise to understand cryptographic hash structures, Python typing, and CLI tool design.
+## Installation
+
+Ensure you have Python 3.10+ installed.
+
+```bash
+# Clone the repository
+git clone [https://github.com/ditt-brukernavn/hash-id.git](https://github.com/ditt-brukernavn/hash-id.git)
+
+# Navigate to the project directory
+cd hash-id
+```
+
+---
+
+## How to Use
+
+Run the tool directly from your terminal:
+
+### Identify a Single Hash
+
+```bash
+python main.py "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+```
+
+### Identify Hashes with Salt or Prefix
+
+```bash
+python main.py "$2b$12$e86a/aW./cW610wT2r/rDe7a1VnI431qJ..."
+```
+
+---
+
+## Example Output
+
+```text
+[+] Input: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8
+[+] Length: 64 characters (Hex)
+
+[+] Possible Hash Types:
+    - SHA-256 (High Confidence)
+    - BLAKE2s (Medium Confidence)
+```
+
+---
+
+## Acknowledgments
 
 Inspired by and built upon educational materials from:
-*   [CarterPerez-dev / Cybersecurity-Projects](https://github.com/CarterPerez-dev/Cybersecurity-Projects/tree/main/PROJECTS/foundations/hash-identifier)
+* [CarterPerez-dev / Cybersecurity-Projects](https://github.com/CarterPerez-dev/Cybersecurity-Projects/tree/main/PROJECTS/foundations/hash-identifier)
 
 ---
 
 ## License
-Distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See the `LICENSE` file for full terms.
+
+Distributed under the AGPLv3 License. See `LICENSE` for more information.
