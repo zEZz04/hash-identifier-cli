@@ -33,10 +33,10 @@ Ensure you have Python 3.10+ installed.
 
 ```bash
 # Clone the repository
-git clone [https://github.com/ditt-brukernavn/hash-id.git](https://github.com/ditt-brukernavn/hash-id.git)
+git clone [https://github.com/zEZz04/hash-identifier-cli.git](https://github.com/zEZz04/hash-identifier-cli.git)
 
 # Navigate to the project directory
-cd hash-id
+cd hash-identifier-cli
 ```
 
 ---
@@ -48,13 +48,13 @@ Run the tool directly from your terminal:
 ### Identify a Single Hash
 
 ```bash
-python main.py "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+python hash-identifier.py "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
 ```
 
 ### Identify Hashes with Salt or Prefix
 
 ```bash
-python main.py "$2b$12$e86a/aW./cW610wT2r/rDe7a1VnI431qJ..."
+python hash-identifier.py "$2b$12$e86a/aW./cW610wT2r/rDe7a1VnI431qJ..."
 ```
 
 ---
